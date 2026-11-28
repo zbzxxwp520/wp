@@ -111,6 +111,13 @@ nav ul a.active {
 .lang-switch button:hover:not(.active) { color: var(--accent); }
 
 /* ===== CV page (download + embedded PDF) ===== */
+/* the width is explicit here because body is a column flex container and
+   .page-content carries auto side margins, which suppress align-items:
+   stretch (CSS Flexbox 9.4). Without it this page falls back to fit-content,
+   and since its widest element is the heading-plus-buttons row, the column
+   and the embedded PDF resize with the UI language. Only the CV page sets
+   this: the other pages keep the inherited behaviour */
+.cv-page { width: 100%; }
 .cv-head {
   display: flex;
   align-items: center;
@@ -256,12 +263,7 @@ body.lang-ja .en, body.lang-ja .zh, body.lang-ja .tw, body.lang-ja .ko { display
 /* =============================================
    INNER PAGES (CV / Research)
    ============================================= */
-/* the width is explicit because body is a column flex container and the auto
-   side margins below suppress align-items: stretch (CSS Flexbox 9.4). Without
-   it the column falls back to fit-content, so a page whose widest element is a
-   short button row sizes itself to that row and changes with the UI language */
 .page-content {
-  width: 100%;
   max-width: var(--max-w);
   margin: 3.5rem auto;
   padding: 0 2rem;
