@@ -111,7 +111,6 @@ nav ul a.active {
 .lang-switch button:hover:not(.active) { color: var(--accent); }
 
 /* ===== CV page (download + embedded PDF) ===== */
-.cv-page { max-width: min(1440px, 94vw); }
 .cv-head {
   display: flex;
   align-items: center;
@@ -257,7 +256,12 @@ body.lang-ja .en, body.lang-ja .zh, body.lang-ja .tw, body.lang-ja .ko { display
 /* =============================================
    INNER PAGES (CV / Research)
    ============================================= */
+/* the width is explicit because body is a column flex container and the auto
+   side margins below suppress align-items: stretch (CSS Flexbox 9.4). Without
+   it the column falls back to fit-content, so a page whose widest element is a
+   short button row sizes itself to that row and changes with the UI language */
 .page-content {
+  width: 100%;
   max-width: var(--max-w);
   margin: 3.5rem auto;
   padding: 0 2rem;
@@ -753,4 +757,12 @@ body.lang-ko .veiled-tip:hover::after { content: "축하합니다, 전설의 숨
 body.lang-ja .veiled-tip:hover::after { content: "おめでとうございます、伝説の隠し研究イースターエッグを発見!\Aこれは QJE level の長期プロジェクトです!!!"; }
 @media (max-width: 680px) {
   .veiled-tip:hover::after { font-size: 0.62rem; padding: 0.45rem 0.7rem; }
+}
+
+/* the CV swords hang 254px past the right edge of the content column, so
+   they only fit once the gutter is that wide: 1055 + 2*254 = 1563px of
+   viewport. Narrower than that they pushed the page into a horizontal
+   scroll, so they drop out here the same way they already do on phones */
+@media (max-width: 1580px) {
+  .cv-head::after { display: none; }
 }
