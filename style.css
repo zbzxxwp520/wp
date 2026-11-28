@@ -598,8 +598,8 @@ body::after {
   }
 }
 .cv-head::after {
-  left: auto; right: 100%; margin-right: 14px;
-  top: 50%; bottom: auto; transform: translateY(-50%) scaleX(-1);
+  right: auto; left: 100%; margin-left: 14px;
+  top: 50%; bottom: auto; transform: translateY(-50%);
   width: 240px; height: 45px; background-size: 240px 45px;
 }
 @media (max-width:680px) {
@@ -761,12 +761,11 @@ body.lang-ja .veiled-tip:hover::after { content: "おめでとうございます
   .veiled-tip:hover::after { font-size: 0.62rem; padding: 0.45rem 0.7rem; }
 }
 
-/* the CV swords sit in the gutter left of the heading and need 254px of it.
-   The usable gutter is (viewport - 1055)/2 plus the column's own 2rem of
-   padding, so they fit from about 1499px of viewport up; below the cut-off
-   the window edge would slice them, so they drop out as on phones. On this
-   side they cannot force a horizontal scroll, which is why the cut-off is
-   lower than it would have to be in the right-hand gutter */
+/* the CV swords reach 254px past the heading row, of which the column's own
+   2rem of padding absorbs 32, so they need (viewport - 1055)/2 >= 222 of
+   gutter: about 1499px of viewport. Below that they would push the page
+   into a horizontal scroll, so they drop out here as they do on phones.
+   The cut-off keeps a small margin above the arithmetic */
 @media (max-width: 1520px) {
   .cv-head::after { display: none; }
 }
