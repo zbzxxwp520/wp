@@ -766,3 +766,20 @@ body.lang-ja .veiled-tip:hover::after { content: "おめでとうございます
 @media (max-width: 960px) {
   .cv-page.page-content h2::after { display: none; }
 }
+
+/* an always-visible note in the Occult Economics colours: the same gradient
+   and the same veilFlow animation, without the transparency that keeps the
+   easter egg hidden until it is hovered */
+.rainbow {
+  font-style: italic;
+  background-image: linear-gradient(90deg, #c0392b, #e67e22, #27ae60, #2980b9, #8e44ad, #c0392b);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: veilFlow 2.5s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rainbow { animation: none; }
+}
