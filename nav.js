@@ -103,11 +103,11 @@ function showNotice() {
         '<span class="ja">私の学術ホームページへようこそ！</span>' +
       '</h3>' +
       '<p>' +
-        '<span class="en">I am on leave from January to March 2027 and will not reply to emails during this period. Thank you for your understanding.</span>' +
-        '<span class="zh">2027年1月至2027年3月我正在休假,期间不回复邮件,敬请谅解。</span>' +
-        '<span class="tw">2027年1月至2027年3月我正在休假,期間不回覆郵件,敬請見諒。</span>' +
-        '<span class="ko">2027년 1월부터 2027년 3월까지 휴가 중이며, 이 기간에는 이메일에 회신하지 않습니다. 양해 부탁드립니다.</span>' +
-        '<span class="ja">2027年1月から2027年3月まで休暇中のため、期間中はメールへの返信を控えさせていただきます。ご了承ください。</span>' +
+        '<span class="en">I am on leave from January to March 2027<br>I will not reply to emails during this period. Thank you for your understanding!</span>' +
+        '<span class="zh">2027年1月至2027年3月我正在休假<br>期间不回复邮件,敬请谅解!</span>' +
+        '<span class="tw">2027年1月至2027年3月我正在休假<br>期間不回覆郵件,敬請見諒!</span>' +
+        '<span class="ko">2027년 1월부터 2027년 3월까지 휴가 중입니다<br>이 기간에는 이메일에 회신하지 않으니 양해 부탁드립니다!</span>' +
+        '<span class="ja">2027年1月から2027年3月まで休暇中です<br>期間中はメールへの返信を控えさせていただきます。ご了承ください！</span>' +
       '</p>' +
       '<p class="notice-wish">' +
         '<span class="en">Merry Christmas and a prosperous New Year!</span>' +
