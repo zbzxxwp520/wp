@@ -863,35 +863,37 @@ body.lang-ja .veiled-tip:hover::after { content: "おめでとうございます
   .notice-overlay { animation: none; }
 }
 
-/* journal-ranking criteria at the foot of the Research page: centred and in
-   slate blue so it reads as a reference note, not as another research list */
+/* journal-ranking criteria at the foot of the Research page: centred, in the
+   warm browns of the year numbers (#6b4226) and the terracotta accent, on a faint
+   parchment ground, so it reads as a reference note, not as a research list */
 .journal-criteria {
   margin: 3.2rem auto 0.5rem;
-  max-width: 640px;
+  max-width: 760px;
   text-align: center;
-  padding: 1.8rem 1.5rem 1.2rem;
-  border-top: 1px solid #c9d3de;
-  border-bottom: 1px solid #c9d3de;
+  padding: 2.1rem 1.8rem 1.5rem;
+  background: #fbf7f1;
+  border-top: 1px solid #d8c3ad;
+  border-bottom: 1px solid #d8c3ad;
 }
 .journal-criteria .jc-heading {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #3d5a80;
+  color: #9c6b3c;
   margin: 0 0 1rem;
 }
-.journal-criteria .jc-item + .jc-heading { margin-top: 1.9rem; }
-.journal-criteria .jc-item { margin-bottom: 1rem; }
+.journal-criteria .jc-item + .jc-heading { margin-top: 2.1rem; }
+.journal-criteria .jc-item { margin-bottom: 1.15rem; }
 .journal-criteria .jc-name {
   font-family: var(--font-serif);
-  font-size: 1.08rem;
-  color: #2c4a6b;
+  font-size: 1.3rem;
+  color: #6b4226;
   margin-bottom: 0.15rem;
 }
 .journal-criteria .jc-note {
-  font-size: 0.84rem;
-  line-height: 1.6;
-  color: #6b7f95;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #8a6a55;
 }
