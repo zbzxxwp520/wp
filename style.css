@@ -864,15 +864,13 @@ body.lang-ja .veiled-tip:hover::after { content: "おめでとうございます
 }
 
 /* journal-ranking criteria at the foot of the Research page: centred, in the
-   warm browns of the year numbers (#6b4226) and the terracotta accent, between
-   two sand rules, so it reads as a reference note, not as a research list */
+   warm browns of the year numbers (#6b4226) and the terracotta accent, so it
+   reads as a reference note, not as a research list */
 .journal-criteria {
   margin: 3.2rem auto 0.5rem;
   max-width: 760px;
   text-align: center;
   padding: 2.1rem 1.8rem 1.5rem;
-  border-top: 1px solid #d8c3ad;
-  border-bottom: 1px solid #d8c3ad;
 }
 .journal-criteria .jc-heading {
   font-family: var(--font-sans);
