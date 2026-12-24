@@ -56,3 +56,90 @@ function toggleQuestion(btn) {
   const q = btn.closest('.paper-item').querySelector('.paper-question');
   if (q) q.classList.toggle('open');
 }
+// Site notice: shown on every page until it expires; "Close" hides it for the
+// browser session, the 7-day button hides it for seven days.
+var NOTICE = {
+  id: 'notice-2027-leave',
+  expires: Date.parse('2027-03-31T23:59:59+09:00'),
+  days: 7
+};
+
+function noticeHidden() {
+  try {
+    if (sessionStorage.getItem(NOTICE.id + '-closed') === '1') return true;
+    var until = parseInt(localStorage.getItem(NOTICE.id + '-until') || '0', 10);
+    return Date.now() < until;
+  } catch (e) { return false; }
+}
+
+function closeNotice(snooze) {
+  try {
+    if (snooze) {
+      localStorage.setItem(NOTICE.id + '-until', String(Date.now() + NOTICE.days * 864e5));
+    } else {
+      sessionStorage.setItem(NOTICE.id + '-closed', '1');
+    }
+  } catch (e) {}
+  var o = document.getElementById('site-notice');
+  if (o) o.parentNode.removeChild(o);
+  document.removeEventListener('keydown', noticeEsc);
+}
+
+function noticeEsc(e) { if (e.key === 'Escape') closeNotice(false); }
+
+function showNotice() {
+  if (Date.now() > NOTICE.expires || noticeHidden()) return;
+  var o = document.createElement('div');
+  o.id = 'site-notice';
+  o.className = 'notice-overlay';
+  o.innerHTML =
+    '<div class="notice-box" role="dialog" aria-modal="true" aria-labelledby="notice-title">' +
+      '<button type="button" class="notice-x" aria-label="Close">&times;</button>' +
+      '<h3 id="notice-title">' +
+        '<span class="en">Welcome to my academic homepage!</span>' +
+        '<span class="zh">欢迎访问我的学术主页!</span>' +
+        '<span class="tw">歡迎造訪我的學術主頁!</span>' +
+        '<span class="ko">제 학술 홈페이지에 오신 것을 환영합니다!</span>' +
+        '<span class="ja">私の学術ホームページへようこそ！</span>' +
+      '</h3>' +
+      '<p>' +
+        '<span class="en">I am on leave from January to March 2027 and will not reply to emails during this period. Thank you for your understanding.</span>' +
+        '<span class="zh">2027年1月至2027年3月我正在休假,期间不回复邮件,敬请谅解。</span>' +
+        '<span class="tw">2027年1月至2027年3月我正在休假,期間不回覆郵件,敬請見諒。</span>' +
+        '<span class="ko">2027년 1월부터 2027년 3월까지 휴가 중이며, 이 기간에는 이메일에 회신하지 않습니다. 양해 부탁드립니다.</span>' +
+        '<span class="ja">2027年1月から2027年3月まで休暇中のため、期間中はメールへの返信を控えさせていただきます。ご了承ください。</span>' +
+      '</p>' +
+      '<p class="notice-wish">' +
+        '<span class="en">Merry Christmas and a prosperous New Year!</span>' +
+        '<span class="zh">祝圣诞快乐,新年行大运!</span>' +
+        '<span class="tw">祝聖誕快樂,新年行大運!</span>' +
+        '<span class="ko">메리 크리스마스, 새해 복 많이 받으세요!</span>' +
+        '<span class="ja">メリークリスマス、新しい年が幸多き一年となりますように！</span>' +
+      '</p>' +
+      '<div class="notice-actions">' +
+        '<button type="button" class="notice-snooze">' +
+          '<span class="en">Don&rsquo;t show for 7 days</span>' +
+          '<span class="zh">7天内不再显示</span>' +
+          '<span class="tw">7天內不再顯示</span>' +
+          '<span class="ko">7일간 보지 않기</span>' +
+          '<span class="ja">7日間表示しない</span>' +
+        '</button>' +
+        '<button type="button" class="notice-close">' +
+          '<span class="en">Close</span>' +
+          '<span class="zh">关闭</span>' +
+          '<span class="tw">關閉</span>' +
+          '<span class="ko">닫기</span>' +
+          '<span class="ja">閉じる</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(o);
+  o.querySelector('.notice-snooze').addEventListener('click', function () { closeNotice(true); });
+  o.querySelector('.notice-close').addEventListener('click', function () { closeNotice(false); });
+  o.querySelector('.notice-x').addEventListener('click', function () { closeNotice(false); });
+  o.addEventListener('click', function (e) { if (e.target === o) closeNotice(false); });
+  document.addEventListener('keydown', noticeEsc);
+  o.querySelector('.notice-close').focus();
+}
+
+document.addEventListener('DOMContentLoaded', showNotice);

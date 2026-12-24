@@ -784,3 +784,81 @@ body.lang-ja .veiled-tip:hover::after { content: "おめでとうございます
 @media (prefers-reduced-motion: reduce) {
   .rainbow { animation: none; }
 }
+/* site notice popup (nav.js showNotice) */
+.notice-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(26, 26, 26, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: noticeFade 0.25s ease-out;
+}
+.notice-box {
+  position: relative;
+  max-width: 440px;
+  width: 100%;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 4px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  padding: 2rem 1.9rem 1.5rem;
+  text-align: center;
+}
+.notice-box h3 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+.notice-box p {
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0 0 0.8rem;
+}
+.notice-box .notice-wish {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin-bottom: 1.4rem;
+}
+.notice-x {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.7rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+}
+.notice-x:hover { color: var(--accent); }
+.notice-actions {
+  display: flex;
+  gap: 0.7rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.notice-actions button {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.notice-snooze { background: #fff; color: var(--accent); }
+.notice-snooze:hover { background: var(--light); }
+.notice-close { background: var(--accent); color: #fff; }
+.notice-close:hover { background: #fff; color: var(--accent); }
+@keyframes noticeFade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .notice-overlay { animation: none; }
+}
