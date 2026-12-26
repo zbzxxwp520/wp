@@ -143,3 +143,66 @@ function showNotice() {
 }
 
 document.addEventListener('DOMContentLoaded', showNotice);
+
+// Click events for GoatCounter: language switches, abstracts, research
+// questions, paper links, CV buttons, the notice and the hidden link. Paths
+// are short English labels so the dashboard groups them across languages.
+function gcEvent(path, title) {
+  var gc = window.goatcounter;
+  if (!gc || typeof gc.count !== 'function') return;
+  try { gc.count({ path: path, title: title || path, event: true }); } catch (e) {}
+}
+
+function gcPaper(el) {
+  var item = el.closest('.paper-item');
+  if (!item) return '';
+  var t = item.querySelector('.paper-title .en');
+  var s = t ? t.textContent.trim() : '';
+  return s.split(':')[0].trim();
+}
+
+function gcLabel(el) {
+  var en = el.querySelector('.en');
+  return (en ? en.textContent : el.textContent).replace(/\s+/g, ' ').trim();
+}
+
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('button, a');
+  if (!el) return;
+  var page = location.pathname.split('/').pop() || 'index.html';
+
+  if (el.matches('.lang-switch [data-lang]')) {
+    var lang = el.getAttribute('data-lang');
+    if (lang !== currentLang()) gcEvent('lang-' + lang, 'Language: ' + lang + ' (' + page + ')');
+    return;
+  }
+  if (el.classList.contains('btn-abstract')) {
+    var ab = el.closest('.paper-item').querySelector('.paper-abstract');
+    if (ab && !ab.classList.contains('open')) gcEvent('abstract: ' + gcPaper(el), 'Abstract opened');
+    return;
+  }
+  if (el.classList.contains('btn-question')) {
+    var q = el.closest('.paper-item').querySelector('.paper-question');
+    if (q && !q.classList.contains('open')) gcEvent('question: ' + gcPaper(el), 'Research question opened');
+    return;
+  }
+  if (el.closest('.notice-box')) {
+    if (el.classList.contains('notice-snooze')) gcEvent('notice: hide 7 days', 'Notice snoozed');
+    else gcEvent('notice: close', 'Notice closed');
+    return;
+  }
+  if (el.classList.contains('cv-download')) { gcEvent('cv: download', 'CV downloaded'); return; }
+  if (el.classList.contains('cv-fs')) { gcEvent('cv: full screen', 'CV opened full screen'); return; }
+  if (el.classList.contains('veiled')) { gcEvent('hidden: occult economics', 'Hidden link clicked'); return; }
+
+  if (el.tagName === 'A' && el.hostname && el.hostname !== location.hostname) {
+    var paper = gcPaper(el);
+    if (el.closest('.paper-links')) {
+      gcEvent('link: ' + gcLabel(el) + ': ' + paper, 'Paper link: ' + el.href);
+    } else if (paper) {
+      gcEvent('link: citation DOI: ' + paper, 'Citation link: ' + el.href);
+    } else {
+      gcEvent('out: ' + el.hostname, 'Outbound: ' + el.href);
+    }
+  }
+}, true);
